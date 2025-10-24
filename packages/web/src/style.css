@@ -1,0 +1,485 @@
+:root {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 72px 24px;
+  background: linear-gradient(135deg, #ff82c9 0%, #7ac5ff 100%);
+  color: #0f172a;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.45), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.3), transparent 60%);
+  filter: blur(90px);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  mask: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2));
+  z-index: -2;
+}
+
+#app {
+  width: 100%;
+}
+
+.app-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.86);
+  }
+}
+
+.hero {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #071533;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  margin: 0;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 640px;
+  font-size: 1.05rem;
+  color: rgba(7, 21, 51, 0.78);
+}
+
+.hero-badge {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button,
+input,
+label {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: rgba(15, 23, 42, 0.1);
+  color: #0b1431;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #ff7bc9, #7a9dff);
+  color: white;
+  box-shadow: 0 18px 38px rgba(123, 139, 255, 0.35);
+}
+
+button.ghost {
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.15);
+}
+
+.metrics-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.metric-card {
+  padding: 24px;
+  display: grid;
+  gap: 6px;
+}
+
+.metric-card h2 {
+  margin: 0;
+  font-size: 2.4rem;
+}
+
+.metric-card p {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.metric-card span {
+  font-size: 0.95rem;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.table-panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.panel-header p {
+  margin: 4px 0 0;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.selection-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  color: #0f172a;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bulk-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bulk-inputs label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.bulk-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="search"] {
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.75);
+  min-width: 120px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="search"]:focus {
+  outline: none;
+  border-color: rgba(122, 157, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(122, 157, 255, 0.25);
+}
+
+.table-wrapper {
+  overflow: auto;
+  border-radius: 18px;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.student-table thead {
+  background: linear-gradient(135deg, rgba(123, 157, 255, 0.4), rgba(255, 123, 201, 0.4));
+  color: #071533;
+}
+
+.student-table thead th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.student-table tbody tr {
+  background: rgba(255, 255, 255, 0.7);
+  transition: background 0.2s ease;
+}
+
+.student-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.student-table tbody tr:hover {
+  background: rgba(122, 157, 255, 0.2);
+}
+
+.student-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.student-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.student-name {
+  font-weight: 600;
+}
+
+.student-id {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.grade-input {
+  width: 88px;
+  text-align: center;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-deans-list {
+  background: rgba(34, 197, 94, 0.2);
+  color: #047857;
+}
+
+.status-on-track {
+  background: rgba(59, 130, 246, 0.2);
+  color: #0f6ac8;
+}
+
+.status-watchlist {
+  background: rgba(250, 204, 21, 0.25);
+  color: #854d0e;
+}
+
+.status-critical {
+  background: rgba(248, 113, 113, 0.28);
+  color: #7f1d1d;
+}
+
+.diagnostics-panel {
+  padding: 32px;
+}
+
+.diagnostics-card {
+  display: grid;
+  gap: 20px;
+}
+
+.diagnostics-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.diagnostics-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.diagnostics-grid section {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.diagnostics-grid h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.button-row,
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.diagnostics-grid pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-family: "Fira Code", "Source Code Pro", ui-monospace, SFMono-Regular, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
+  max-height: 140px;
+  overflow: auto;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #7a9dff;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  body {
+    padding: 48px 16px;
+  }
+
+  .hero {
+    padding: 36px;
+  }
+
+  .table-panel {
+    padding: 24px;
+  }
+
+  .diagnostics-panel {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 32px 12px;
+  }
+
+  .app-shell {
+    gap: 24px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .bulk-actions {
+    align-items: flex-start;
+  }
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.table-placeholder {
+  padding: 48px 24px;
+  text-align: center;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.7);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+}
+
+.error-banner {
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: rgba(248, 113, 113, 0.8);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 16px 36px rgba(127, 29, 29, 0.25);
+}
